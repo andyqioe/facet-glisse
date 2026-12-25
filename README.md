@@ -4,6 +4,8 @@ Facet puts the 23 components of [Glisse](https://glisse.kelvinzhang.ca/) for Rea
 
 ![The start page of the showcase. A card of glass is in front of a crystal, and shards of light are on the wall.](screenshots/start.jpg)
 
+There is also a [version for SwiftUI](https://github.com/andyqioe/facet-glisse-swiftui).
+
 ## Demo
 
 | Button | Menu |
