@@ -1,7 +1,7 @@
 /** Where a beam lands: on the wall, or on the top of the plinth. */
 
 import type { Bundle, Shard } from "./beams.ts";
-import { add, dot, subtract } from "./vector.ts";
+import { add, dot, find_middle, subtract } from "./vector.ts";
 import type { Vector } from "./vector.ts";
 
 export type Point = { x: number; y: number };
@@ -32,7 +32,7 @@ export function land_shard(shard: Shard, center: Vector, receiver: Receiver, lam
   const blue = _land_bundle(shard.blue, center, receiver);
   if (!red || !blue) return null;
   const facing = -dot(shard.red.direction, receiver.normal);
-  const range = _measure_range(add(shard.red.corners[0], center), shard.red.direction, receiver);
+  const range = _measure_range(add(find_middle(shard.red.corners), center), shard.red.direction, receiver);
   const growth = 1 + range / lamp_range;
   const strength = (shard.strength * facing) / (growth * growth);
   return { red: _grow_patch(red, growth), blue: _grow_patch(blue, growth), range, strength };

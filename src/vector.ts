@@ -47,6 +47,11 @@ export function advance(point: Vector, direction: Vector, range: number): Vector
   };
 }
 
+/** The mean of a list of points. */
+export function find_middle(points: Vector[]): Vector {
+  return scale(points.reduce(add), 1 / points.length);
+}
+
 export function reflect(direction: Vector, normal: Vector): Vector {
   return advance(direction, normal, -2 * dot(direction, normal));
 }

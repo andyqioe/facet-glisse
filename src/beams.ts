@@ -8,7 +8,7 @@
 
 import { clip_polygon, measure_gap } from "./solid.ts";
 import type { Facet, Plane, Solid } from "./solid.ts";
-import { advance, dot, find_reflectance, measure_length, reflect, refract, scale, subtract } from "./vector.ts";
+import { advance, dot, find_middle, find_reflectance, measure_length, reflect, refract, scale, subtract } from "./vector.ts";
 import type { Vector } from "./vector.ts";
 
 export type Optics = {
@@ -148,8 +148,7 @@ function _slide_point(point: Vector, direction: Vector, plane: Plane): Vector {
 }
 
 function _bound_corners(corners: Vector[]): { center: Vector; reach: number } {
-  let center = { x: 0, y: 0, z: 0 };
-  for (const corner of corners) center = advance(center, corner, 1 / corners.length);
+  const center = find_middle(corners);
   let reach = 0;
   for (const corner of corners) reach = Math.max(reach, measure_length(subtract(corner, center)));
   return { center, reach };

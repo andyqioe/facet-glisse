@@ -10,6 +10,7 @@ const float FAR = 1e6;
 // The crystal sees the wall and the plinth to these distances. Farther away, it sees the room.
 const float WALL_RANGE = 4.2;  // crystal heights
 const float SHELF_RANGE = 2.1; // crystal heights
+const float DARK_RANGE = 0.5;  // crystal heights. It is not more than COPY_MARGIN of the renderer.
 const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
 const float POLISH = 0.8; // radius of the facet edges, px
 const int SAMPLE_COUNT = 4;
@@ -27,6 +28,7 @@ uniform float power;       // brightness of the lamp
 uniform float shelf_level; // y of the plinth top
 uniform sampler2D backdrop;
 uniform vec2 room_size;
+uniform vec4 box;          // the part of the room that the crystal covers: left, top, right, bottom
 uniform float density;     // device px for each CSS px
 
 in vec2 pixel;
@@ -109,9 +111,12 @@ vec2 project_point(vec3 point) {
   return eye.xy + (point.xy - eye.xy) * eye.z / max(eye.z - point.z, 1.0);
 }
 
+// Far from the crystal, the backdrop has no picture. There, the crystal sees the dark.
 vec3 see_backdrop(vec3 point) {
-  vec2 place = project_point(point) / room_size;
-  return textureLod(backdrop, clamp(place, vec2(0.002), vec2(0.998)), 0.0).rgb;
+  vec2 spot = project_point(point);
+  vec2 gap = max(box.xy - spot, spot - box.zw) / unit;
+  float light = 1.0 - smoothstep(DARK_RANGE - 0.03, DARK_RANGE, max(gap.x, gap.y));
+  return textureLod(backdrop, clamp(spot / room_size, vec2(0.002), vec2(0.998)), 0.0).rgb * light;
 }
 
 // What a ray sees after it leaves the glass: the plinth, the wall or the room.

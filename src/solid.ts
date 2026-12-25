@@ -1,6 +1,6 @@
 /** A cut body: a convex solid that is the common space behind a list of planes. */
 
-import { add, advance, cross, dot, make_vector, measure_length, normalize, scale, subtract } from "./vector.ts";
+import { advance, cross, dot, find_middle, make_vector, measure_length, normalize, scale, subtract } from "./vector.ts";
 import type { Vector } from "./vector.ts";
 
 /** Points with dot(normal, point) <= offset are inside. */
@@ -97,7 +97,7 @@ function _drop_twins(corners: Vector[]): Vector[] {
 }
 
 function _describe_facet(plane: Plane, corners: Vector[]): Facet {
-  const center = scale(corners.reduce(add), 1 / corners.length);
+  const center = find_middle(corners);
   const edges = corners.map((corner, index) => {
     const next = corners[(index + 1) % corners.length];
     return place_plane(corner, cross(subtract(next, corner), plane.normal));
