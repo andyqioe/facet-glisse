@@ -37,7 +37,7 @@ export function App() {
     scrollTo(0, 0);
   }, [page]);
   return (
-    <SidebarProvider className="site" breakpoint={NARROW_PX}>
+    <SidebarProvider className="site" breakpoint={NARROW_PX} defaultOpen={innerWidth >= NARROW_PX}>
       <Room className="side_room" aria-hidden="true" turn={24} zoom={0.8} place={1.7} />
       <Navigation path={page.path} />
       <SidebarInset>

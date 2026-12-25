@@ -15,6 +15,7 @@ vec3 encode_srgb(vec3 linear) {
   return mix(high, low, lessThanEqual(linear, vec3(0.0031308)));
 }
 
+// Interleaved gradient noise, by Jorge Jimenez (2014).
 float make_noise(vec2 spot) {
   return fract(52.9829189 * fract(dot(spot, vec2(0.06711056, 0.00583715))));
 }
