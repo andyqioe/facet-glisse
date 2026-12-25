@@ -1,0 +1,266 @@
+[
+  {
+    "group": "Surfaces",
+    "parts": [
+      {
+        "name": "Room",
+        "file": "room",
+        "lead": "The wall, the lamp and the crystal. The GPU draws them behind your glass parts.",
+        "rules": [
+          "Put your glass parts inside a Room, and give the Room a height. The glass bends the light that is behind it.",
+          "Change turn, lamp or power when your data changes. The light then moves to its new place on the wall.",
+          "Give on_turn, and the reader can turn the crystal with the pointer.",
+          "Use zoom and place to move the crystal away from your parts. A place above 1 keeps only the light in the picture.",
+          "A room that is out of sight does not use the GPU."
+        ]
+      },
+      {
+        "name": "Glass",
+        "file": "glass",
+        "lead": "One plain piece of glass. Use it as a card below your text.",
+        "rules": [
+          "Do not write directly on the wall where a shard can land. Put a card below the text.",
+          "The class facet_card gives the card its padding, its corners and the space between its lines.",
+          "Use regular for long text, because it has more frost. Use clear only for large, bold words or for a lens.",
+          "All controls are glass already. A control needs a card only when text is beside it."
+        ]
+      },
+      {
+        "name": "ScrollArea",
+        "file": "scroll_area",
+        "lead": "Scrolls its content, and makes the edges soft where the content goes below a bar.",
+        "rules": [
+          "Give its parent a height.",
+          "Use bar and foot to tell it how high the parts are that lie above its content."
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Actions",
+    "parts": [
+      {
+        "name": "Button",
+        "file": "button",
+        "lead": "Does one action when you press it.",
+        "rules": [
+          "Use one filled button in a view, for the main action.",
+          "Start the label with a verb, such as “Turn the crystal”.",
+          "Use destructive only for an action that deletes something.",
+          "Use loading while the action is not complete. The button then shows a spinner, and you cannot press it.",
+          "A button without a label needs an aria-label."
+        ]
+      },
+      {
+        "name": "Menu",
+        "file": "menu",
+        "height": 360,
+        "lead": "Shows a list of actions. It grows out of its button.",
+        "rules": [
+          "Put the action that people use most at the top, and Delete at the bottom.",
+          "Put \"separator\" between groups of actions.",
+          "Do not put a Menu inside an element that hides its overflow."
+        ]
+      },
+      {
+        "name": "ContextMenu",
+        "file": "context_menu",
+        "height": 360,
+        "lead": "Shows the actions for one object at the place of the pointer.",
+        "rules": [
+          "It opens with a right-click, or when you press and hold on a touch screen.",
+          "Give the same actions a second place, such as a Menu, because the reader cannot see that this menu is there."
+        ]
+      },
+      {
+        "name": "Toolbar",
+        "file": "toolbar",
+        "lead": "Holds the title and the actions of a page, in groups of glass.",
+        "rules": [
+          "Put actions that belong together in one array. They share one piece of glass.",
+          "Put \"spacer\" between two groups to move the second one to the other end.",
+          "Put the title on a Glass when a shard can land behind it.",
+          "Give each item a label. It is the name of the icon for people who cannot see it."
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Choices",
+    "parts": [
+      {
+        "name": "Switch",
+        "file": "switch",
+        "lead": "Turns one thing on or off, immediately.",
+        "rules": [
+          "Use a Checkbox when the change waits for a Save button.",
+          "Write what is on, such as “Lamp”. Do not write a question."
+        ]
+      },
+      {
+        "name": "Checkbox",
+        "file": "checkbox",
+        "lead": "Selects one or more things in a list.",
+        "rules": [
+          "Put the box and its text in one label element, so that a press on the text also works.",
+          "Use indeterminate for the box of a group when only some of its boxes are on."
+        ]
+      },
+      {
+        "name": "RadioGroup",
+        "file": "radio_group",
+        "lead": "Selects one item, and shows all items in a list.",
+        "rules": ["Use it for 2 to 6 items. Use a Select for more.", "Start with one item selected."]
+      },
+      {
+        "name": "SegmentedControl",
+        "file": "segmented_control",
+        "lead": "Selects one of 2 to 5 items that are side by side.",
+        "rules": [
+          "Use labels of one word, and make them about equally long.",
+          "The selected segment is ivory, as if the lamp shines on it. You can press a segment, or drag it."
+        ]
+      },
+      {
+        "name": "Select",
+        "file": "select",
+        "lead": "Selects one item from the list of the browser.",
+        "rules": [
+          "The browser shows its own list. Thus it works well on a phone.",
+          "Use a Combobox when the list has more than about 15 items."
+        ]
+      },
+      {
+        "name": "Combobox",
+        "file": "combobox",
+        "height": 440,
+        "lead": "Finds and selects one item in a long list while you type.",
+        "rules": [
+          "Use empty to say what to do when no item agrees with the text.",
+          "The list goes above the field when there is no space below it."
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Values",
+    "parts": [
+      {
+        "name": "Slider",
+        "file": "slider",
+        "lead": "Sets a value with a drag.",
+        "rules": [
+          "Use it when the reader can see the effect immediately.",
+          "Show the value beside the label when the exact number is important.",
+          "The arrow keys change the value by one step."
+        ]
+      },
+      {
+        "name": "Stepper",
+        "file": "stepper",
+        "lead": "Makes a number larger or smaller, one step at a time.",
+        "rules": ["It does not show the number. Write the number beside it.", "Use a Slider for a wide range."]
+      },
+      {
+        "name": "Input",
+        "file": "input",
+        "lead": "Takes one line of text or a number.",
+        "rules": [
+          "Give it a label or an aria-label. A placeholder is not a label, because it goes away.",
+          "Use trailing for a unit, such as “degrees”.",
+          "Use clearable when people often write a new value."
+        ]
+      },
+      {
+        "name": "SearchField",
+        "file": "search_field",
+        "lead": "Finds things while you type.",
+        "rules": ["Change the results after each letter.", "Say it clearly when nothing agrees with the text."]
+      }
+    ]
+  },
+  {
+    "group": "Navigation",
+    "parts": [
+      {
+        "name": "TabBar",
+        "file": "tab_bar",
+        "lead": "Goes to one of the main views of an app.",
+        "rules": [
+          "Use 3 to 5 tabs, each with an icon and one word.",
+          "Put it at the bottom edge on a phone.",
+          "Give each item an href when a tab is a page with its own address."
+        ]
+      },
+      {
+        "name": "Sidebar",
+        "file": "sidebar",
+        "height": 340,
+        "types": ["SidebarProvider", "Sidebar"],
+        "lead": "Holds the pages of an app in a column of glass, beside the content.",
+        "rules": [
+          "Put all of its parts inside a SidebarProvider.",
+          "In a window that is narrower than breakpoint, it lies above the content and closes after each choice.",
+          "Put pages in groups with a label when there are more than about 7."
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Overlays",
+    "parts": [
+      {
+        "name": "Dialog",
+        "file": "dialog",
+        "height": 340,
+        "lead": "Asks one question before an important action.",
+        "rules": [
+          "Put the question in title, and the effect of the action in description.",
+          "Put the button of the action last, and use its verb: “Turn off”, not “OK”.",
+          "Set dismissible to false when you must have an answer."
+        ]
+      },
+      {
+        "name": "Modal",
+        "file": "modal",
+        "height": 440,
+        "lead": "Opens a window for a task with more than one field.",
+        "rules": [
+          "Put the buttons in footer, with the main action last.",
+          "Set size on the Modal, and all controls inside it get that size."
+        ]
+      },
+      {
+        "name": "Sheet",
+        "file": "sheet",
+        "height": 420,
+        "lead": "Comes up from the bottom edge, with a small task that belongs to the page.",
+        "rules": [
+          "Drag it down, press Escape or press outside to close it.",
+          "Use snapPoints when it must also stop at a smaller height.",
+          "Give it a title or an aria-label."
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Status",
+    "parts": [
+      {
+        "name": "Progress",
+        "file": "progress",
+        "lead": "Shows how much of a task is complete.",
+        "rules": [
+          "Set max. Its usual value is 1, thus 0.4 is 40 percent.",
+          "Do not give a value when you do not know it. The bar then moves until you do."
+        ]
+      },
+      {
+        "name": "Spinner",
+        "file": "spinner",
+        "lead": "Shows that something loads, when you do not know how long it takes.",
+        "rules": ["Write beside it what loads.", "In a button, use loading. Do not add a spinner."]
+      }
+    ]
+  }
+]

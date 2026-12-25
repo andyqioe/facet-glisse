@@ -1,0 +1,43 @@
+{
+  "name": "facet",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "The Glisse components in a room with a cut crystal. The GPU draws the room and the glass.",
+  "license": "MIT",
+  "repository": "github:andyqioe/facet-glisse",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/facet.js"
+    },
+    "./facet.css": "./dist/facet.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": true,
+  "scripts": {
+    "build": "npm run prepare && node scripts/showcase.mjs && node scripts/design_system.mjs",
+    "prepare": "node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --test --test-reporter=spec --experimental-transform-types --disable-warning=ExperimentalWarning tests/*.test.ts",
+    "test_browser": "node --test --test-reporter=spec tests/browser.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.0",
+    "@types/react": "18.3.33",
+    "@types/react-dom": "18.3.7",
+    "esbuild": "0.28.2",
+    "glisse": "1.0.2",
+    "playwright-core": "1.65.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "5.9.3"
+  }
+}

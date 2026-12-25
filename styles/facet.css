@@ -1,0 +1,152 @@
+/*
+ * Facet: the glass of Glisse, set to the light of one room. The values come from the tokens.
+ * Glisse reads each --lg- property. Those that its documentation does not name can change in a
+ * later version. Thus tests/styles.test.ts looks for each of them in the version that we use.
+ */
+
+/* ---------- the glass ---------- */
+
+[data-theme="dark"] {
+  /* A reader can ask for glass that is solid. Glisse then paints it with the color Canvas, which must be dark here. */
+  color-scheme: dark;
+  --lg-foreground: var(--ivory);
+  --lg-muted: color-mix(in srgb, var(--ivory) 86%, transparent);
+  --lg-ring: var(--ivory);
+  --lg-fill: var(--gold);
+  --lg-on: var(--gold);
+  --lg-destructive: var(--ember);
+  --lg-corner-shape: var(--corner_shape);
+
+  /* cards, menus, sheets and dialogs */
+  --lg-glass: var(--smoke_deep);
+  --lg-glass-active: var(--smoke_lit);
+  --lg-glass-clear: var(--clear);
+  --lg-sidebar-glass: var(--smoke_deep);
+  --lg-surface: var(--wall_deep);
+  --lg-gain: var(--gain);
+  --lg-saturate: 1;
+  --lg-rim-shine: var(--shine_deep);
+  --lg-blur: var(--frost);
+  --lg-glass-bend: var(--bend);
+  --lg-glass-dispersion: var(--dispersion);
+
+  /* controls */
+  --lg-field-glass: var(--smoke);
+  --lg-field-glass-active: var(--smoke_lit);
+  --lg-field-gain: var(--gain);
+  --lg-field-saturate: 1;
+  --lg-field-shine: var(--shine);
+  --lg-field-outline: color-mix(in srgb, var(--umber) 36%, transparent);
+  --lg-segment-thumb: var(--ivory);
+  --lg-rail: var(--groove);
+  --lg-off: var(--groove);
+}
+
+/* Glisse puts white labels and marks on each fill. Gold and ivory are light, so here they are dark. */
+.lg-button.lg-button[data-variant="filled"]:not([data-destructive]),
+.lg-segmented:not([data-lifted]) .lg-tab[data-selected] {
+  color: var(--umber);
+}
+
+/* A picture in a url() cannot read a token. %23241a10 is umber. */
+.lg-checkbox:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23241a10' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 10.5 3 3 6-7'/%3E%3C/svg%3E");
+}
+
+.lg-checkbox:indeterminate {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23241a10' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M5.5 10h9'/%3E%3C/svg%3E");
+}
+
+.lg-radio input:checked {
+  background-image: radial-gradient(circle, var(--umber) 0 3.5px, transparent 4px);
+}
+
+/* The fill of a Delete button is too dark for text. */
+.lg-menu-item[data-destructive] {
+  color: var(--ember_soft);
+}
+
+/* When a reader asks for solid glass, Glisse 1.0.2 makes all glass solid, but not a button that is busy. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .lg-button.lg-button[data-loading]:not([data-variant="filled"], [data-destructive]) {
+    background-color: Canvas;
+  }
+}
+
+/* The ring is ivory between two umber lines. Thus it is easy to see on the wall and on a shard. */
+:is(.lg-button, .lg-switch, .lg-checkbox, .lg-radio input):focus-visible,
+.lg-input[data-focus-ring],
+.lg-select:has(select:focus-visible),
+.lg-slider:has(input:focus-visible) .lg-slider-thumb {
+  box-shadow: 0 0 0 5px var(--umber);
+}
+
+/* ---------- the room ---------- */
+
+/* The GPU needs plain rgb() colors. A registered property always computes to that. */
+@property --wall_cool { syntax: "<color>"; inherits: true; initial-value: black; }
+@property --wall_warm { syntax: "<color>"; inherits: true; initial-value: black; }
+@property --wall_lit { syntax: "<color>"; inherits: true; initial-value: white; }
+@property --plinth_top { syntax: "<color>"; inherits: true; initial-value: black; }
+@property --plinth_front { syntax: "<color>"; inherits: true; initial-value: black; }
+@property --plinth_side { syntax: "<color>"; inherits: true; initial-value: black; }
+
+.facet_room {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--wall_cool);
+  color: var(--ivory);
+  font-family: var(--font-text);
+}
+
+/* The picture of the room is below all of its children. */
+.facet_room > canvas[data-glisse-backdrop] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.facet_room > canvas[data-grip] {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.facet_room > canvas[data-grip]:active {
+  cursor: grabbing;
+}
+
+/* ---------- cards ---------- */
+
+/* Text needs glass below it. A card is glass with a shape, a padding and lines. */
+.facet_card {
+  display: grid;
+  gap: var(--gap_part);
+  box-sizing: border-box;
+  padding: var(--gap_part);
+  border-radius: var(--corner_card);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.facet_card p {
+  margin: 0;
+}
+
+/* One line: the text comes first, and its control is at the end. */
+.facet_line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap_part);
+}
+
+/* One choice: the box comes first, and its text is beside it. */
+.facet_choice {
+  display: flex;
+  align-items: center;
+  gap: var(--gap_line);
+}

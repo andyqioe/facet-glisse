@@ -1,0 +1,414 @@
+/* The layout of the site. All colors, sizes and glass come from facet.css. */
+
+body {
+  margin: 0;
+  background: var(--wall_cool);
+  color: var(--ivory);
+  font-family: var(--font-text);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- the sidebar and its own room ---------- */
+
+.site {
+  --bar_height: 60px;
+  --lg-sidebar-width: 248px;
+  --lg-sidebar-trigger-offset: 16px;
+}
+
+/* The glass of the sidebar needs light behind it. This room stands still while the page scrolls. */
+.side_room {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 320px;
+  mask-image: linear-gradient(to right, black 80%, transparent);
+  transition: translate var(--lg-sidebar-ease);
+}
+
+.site:has(> .lg-sidebar[data-state="collapsed"]) .side_room {
+  translate: -100% 0;
+}
+
+.site:has(> .lg-sidebar[data-mobile]) .side_room {
+  display: none;
+}
+
+.site > .lg-sidebar .lg-sidebar-panel.lg-glass {
+  --lg-blur: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+  padding-inline-start: 8px;
+}
+
+.brand a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- the bar ---------- */
+
+.site_bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  height: var(--bar_height);
+  padding: 12px 24px;
+  padding-inline-start: calc(24px + var(--lg-sidebar-trigger-room));
+  pointer-events: none;
+}
+
+.site_bar > * {
+  pointer-events: auto;
+}
+
+/* The page goes soft below the bar when the bar shows the name of the page. */
+.site_bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -12px;
+  z-index: -1;
+  background: linear-gradient(var(--wall_cool) 40%, transparent);
+  pointer-events: none;
+}
+
+.site_bar::before,
+.site_title {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.site_bar:has(> * > .site_title[data-shown])::before,
+.site_title[data-shown] {
+  opacity: 1;
+}
+
+/* ---------- a page ---------- */
+
+/* The text is in a column in the middle. The hero is as wide as the page. */
+.page {
+  --column: 880px;
+  --side: max(var(--gutter), (100% - var(--column)) / 2);
+  --gutter: var(--gap_group);
+  padding: var(--gap_part) 0 var(--gap_section);
+}
+
+.page > * {
+  margin-inline: var(--side);
+}
+
+.page h1,
+.page h2,
+.page h3,
+.page p {
+  margin-block: 0;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+.page h1 + p {
+  margin-top: var(--gap_line);
+}
+
+.page h2.text_heading {
+  margin-top: var(--gap_section);
+  margin-bottom: var(--gap_line);
+}
+
+.page p a,
+.page li a {
+  color: var(--blue_fringe);
+  text-underline-offset: 3px;
+}
+
+.page a:focus-visible,
+.page pre:focus-visible,
+.lens:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.lens:focus-visible {
+  border-radius: 50%;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap_line);
+}
+
+/* All rooms of the pages have the same frame. */
+.page .facet_room {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 100%;
+  align-content: center;
+  justify-items: center;
+  min-height: 380px;
+  padding: var(--gap_group) var(--gap_part);
+  border-radius: var(--corner_frame);
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gap_part);
+  margin-top: var(--gap_section);
+  padding-top: var(--gap_part);
+  border-top: 1px solid color-mix(in srgb, var(--ivory) 16%, transparent);
+}
+
+.pager a {
+  display: grid;
+  color: var(--ivory);
+  text-decoration: none;
+}
+
+.pager a:hover {
+  text-decoration: underline;
+}
+
+.pager > :last-child {
+  text-align: end;
+}
+
+.pager .text_note {
+  color: var(--ivory_soft);
+}
+
+/* ---------- the introduction ---------- */
+
+.page:has(> .hero) {
+  margin-top: calc(-1 * var(--bar_height));
+  padding-top: 0;
+}
+
+.page .hero {
+  justify-items: start;
+  min-height: min(680px, 86svh);
+  margin-inline: 0;
+  padding: var(--gap_group) var(--side);
+  border-radius: 0;
+  background: none;
+}
+
+/* The hero has no hard edge: it goes softly into the page and into the room of the sidebar. */
+.hero > canvas {
+  mask-image: linear-gradient(black 84%, transparent), linear-gradient(to right, transparent, black 56px);
+  mask-composite: intersect;
+}
+
+.hero_card {
+  max-width: 372px;
+}
+
+.page .hero_card h1 + p {
+  margin-top: calc(-1 * var(--gap_tight));
+}
+
+.hero_note {
+  position: absolute;
+  right: var(--side);
+  bottom: var(--gap_line);
+  pointer-events: none;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--gap_group);
+  margin-top: var(--gap_part);
+}
+
+.facts p {
+  margin-top: var(--gap_tight);
+  color: var(--ivory_soft);
+}
+
+.part_lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: var(--gap_group) var(--gap_part);
+  margin-top: var(--gap_part);
+}
+
+.part_lists ul {
+  display: grid;
+  margin: var(--gap_tight) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A link in a list is a full line, so that a finger finds it. */
+.part_lists a {
+  display: block;
+  padding: 6px 0;
+  text-decoration: none;
+}
+
+.part_lists a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- the page of a part ---------- */
+
+.part_view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--gap_line);
+  margin-top: var(--gap_group);
+}
+
+.part_view > :not(.lg-segmented) {
+  width: 100%;
+}
+
+.rules {
+  display: grid;
+  gap: var(--gap_tight);
+  max-width: 66ch;
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+
+.rules li::marker {
+  color: var(--gold);
+}
+
+.props {
+  margin: 0;
+}
+
+.props > div {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.32fr) minmax(0, 1fr);
+  gap: 4px var(--gap_part);
+  padding: 14px 0;
+  border-top: 1px solid color-mix(in srgb, var(--ivory) 16%, transparent);
+}
+
+.props dt {
+  color: var(--ivory);
+  overflow-wrap: anywhere;
+}
+
+.props dd {
+  margin: 0;
+}
+
+.props dd code,
+.props dt .text_note {
+  color: var(--ivory_soft);
+}
+
+.props dd code {
+  overflow-wrap: anywhere;
+}
+
+.props dd p {
+  margin-top: 4px;
+}
+
+.docs_link {
+  padding-top: var(--gap_part);
+}
+
+/* ---------- code ---------- */
+
+.code_block {
+  position: relative;
+}
+
+.code_block pre {
+  box-sizing: border-box;
+  max-height: 560px;
+  margin: 0;
+  padding: var(--gap_part);
+  overflow: auto;
+  border-radius: var(--corner_frame);
+  background: var(--wall_deep);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ivory) 30%, transparent) transparent;
+}
+
+/* The last lines of a code block are short, so the button does not lie on the code. */
+.code_block > .lg-button {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+}
+
+.code_note { color: var(--ivory_soft); }
+.code_text { color: var(--gold); }
+.code_word { color: var(--blue_fringe); }
+.code_part { color: var(--ember_soft); }
+
+/* ---------- the glass page ---------- */
+
+.page .bench {
+  align-content: end;
+  justify-items: start;
+  min-height: 420px;
+  margin-top: var(--gap_group);
+}
+
+.lens {
+  cursor: grab;
+  touch-action: none;
+}
+
+.lens:active {
+  cursor: grabbing;
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--gap_part) var(--gap_group);
+  margin-top: var(--gap_group);
+}
+
+.settings_end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap_line);
+  margin-top: var(--gap_part);
+}
+
+/* ---------- a phone ---------- */
+
+@media (max-width: 640px) {
+  .page {
+    --gutter: var(--gap_part);
+  }
+
+  .site_bar {
+    padding-inline: calc(16px + var(--lg-sidebar-trigger-room)) 16px;
+  }
+
+  .props > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The card stands above the crystal when there is no space beside it. */
+@media (max-width: 899px) {
+  .page .hero {
+    align-content: start;
+    min-height: 780px;
+    padding-top: calc(var(--bar_height) + var(--gap_line));
+  }
+
+  .hero > canvas {
+    mask-image: linear-gradient(black 84%, transparent);
+  }
+}

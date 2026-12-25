@@ -1,0 +1,52 @@
+<!-- @dsCard height=320 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Facet</title>
+<style>
+  body { width: 960px; height: 320px; margin: 0; overflow: hidden; background: var(--wall_cool); font-family: var(--font-text); }
+  svg { position: absolute; inset: 0; }
+  .lit { fill: var(--wall_lit); }
+  .warm { fill: var(--wall_warm); }
+  .deep { fill: var(--plinth_side); }
+  .middle { fill: var(--plinth_top); }
+  .gold { fill: var(--gold); }
+  .blue { fill: var(--blue_fringe); }
+  .words { position: absolute; left: var(--gap_group); bottom: 32px; max-width: 420px; }
+  .name { margin: 0 0 var(--gap_line) -5px; color: var(--ivory); font-size: 120px; font-weight: 200; line-height: 0.9; letter-spacing: -0.035em; }
+  .line { margin: 0; color: var(--ivory_soft); font-size: 14px; line-height: 1.45; }
+</style>
+</head>
+<body>
+  <!--
+    Blocks: wall_lit 280 x 240, plinth_side 280 x 280, wall_warm 160 x 120, plinth_top 240 x 120, and one band of gap_tight in gold and in blue_fringe.
+    Arrangement: four facets of one crystal, flush at their edges, that go off the top, the right and the bottom.
+    Pattern: a fan of 11 rays, from "The crystal breaks the light of one lamp into shards with a yellow edge and a blue edge."
+    Scales: corners on steps of gap_group; rays gap_tight, gap_line and gap_part wide at the end.
+  -->
+  <svg width="960" height="320" viewBox="0 0 960 320" aria-hidden="true">
+    <polygon class="middle" points="480,320 600,200 680,240 720,320"/>
+    <polygon class="lit" points="560,0 800,0 840,120 680,240 600,200"/>
+    <polygon class="warm" points="800,0 960,0 960,40 840,120"/>
+    <polygon class="deep" points="840,120 960,40 960,320 720,320 680,240"/>
+    <polygon class="gold" points="560,0 570,0 607,192 681,229 680,240 600,200"/>
+    <polygon class="blue" points="789,0 800,0 840,120 828,129"/>
+    <polygon class="lit" points="880,121 960,132 960,116"/>
+    <polygon class="lit" points="878,131 964,161 966,151"/>
+    <polygon class="lit" points="875,139 965,203 977,182"/>
+    <polygon class="gold" points="870,146 927,203 934,195"/>
+    <polygon class="lit" points="864,152 945,279 964,265"/>
+    <polygon class="lit" points="857,156 899,258 908,254"/>
+    <polygon class="blue" points="850,159 876,297 891,293"/>
+    <polygon class="lit" points="841,160 839,240 849,240"/>
+    <polygon class="lit" points="834,160 798,306 822,310"/>
+    <polygon class="lit" points="825,157 779,257 788,261"/>
+    <polygon class="lit" points="818,153 727,273 740,282"/>
+  </svg>
+  <div class="words">
+    <p class="name">Facet</p>
+    <p class="line">The Glisse components in a room with a cut crystal.</p>
+  </div>
+</body>
+</html>

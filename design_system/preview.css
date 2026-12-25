@@ -1,0 +1,13 @@
+html { height: 100%; }
+body { min-height: 100%; margin: 0; display: grid; }
+#root { display: grid; }
+
+/* The room fills the frame, and the part stands in its middle. */
+#root > .facet_room {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 100%;
+  align-content: center;
+  justify-items: center;
+  padding: var(--gap_part);
+}
